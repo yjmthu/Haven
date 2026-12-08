@@ -1,8 +1,8 @@
 name: Release
 
+# Tag-triggered releases are off while the project is paused (see ci.yml).
+# Cut a release from the Actions tab when needed.
 on:
-  push:
-    tags: [ 'v*' ]
   workflow_dispatch:
 
 # Shared by both jobs.

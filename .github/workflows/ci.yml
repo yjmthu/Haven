@@ -1,16 +1,9 @@
 name: CI
 
+# Automatic triggers (push, pull_request, nightly schedule) are off while the
+# project is paused, so no run starts on its own. Start one from the Actions
+# tab when needed.
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  # Nightly broad net: full lint, the R8 smoke, and an all-ABI build — the
-  # slow/low-per-commit-signal work pulled off every main push (below) still
-  # runs within 24h, so a lint regression or an x64/armv7-specific breakage
-  # the arm64-only per-push build would miss is caught daily.
-  schedule:
-    - cron: '0 3 * * *'  # 03:00 UTC daily
   workflow_dispatch:
 
 concurrency:
